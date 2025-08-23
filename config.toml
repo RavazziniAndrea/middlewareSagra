@@ -1,0 +1,15 @@
+[network]
+server_address = "http://localhost:8000/add"
+client_name = "CLIENT NAME"
+
+[database]
+database_path = "DB PATH"
+query = '''SELECT
+SUM(CASE WHEN ra.desc_tipologia = 'birra' THEN r.quantita ELSE 1 END) AS birre,
+SUM(CASE WHEN ra.desc_tipologia = 'drink' THEN r.quantita ELSE 0 END) AS drinks,
+SUM(CASE WHEN ra.desc_tipologia = 'vino' THEN r.quantita ELSE 0 END) AS vino,
+SUM(CASE WHEN ra.desc_tipologia = 'amaro' THEN r.quantita ELSE 0 END) AS amari,
+SUM(CASE WHEN ra.desc_tipologia = 'beerpong' THEN r.quantita ELSE 0 END) AS beerpong
+FROM ordini ord
+JOIN righe r ON ord.id = r.id_ordine
+JOIN righe_articoli ra ON r.id = ra.id_riga;'''
